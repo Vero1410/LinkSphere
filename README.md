@@ -1,107 +1,282 @@
-# LinkSphere – AI Knowledge Discovery Engine
+# 🔍 LinkSphere – AI Knowledge Discovery Engine
 
-LinkSphere is a Python-based document intelligence application that extracts named entities from multiple PDF and TXT documents, discovers co-occurrence relationships, and visualizes them as an interactive knowledge graph.
+**Discover hidden connections across documents using Natural Language Processing and Knowledge Graphs.**
 
-## Features
+LinkSphere is an AI-powered document intelligence application that extracts meaningful information from multiple PDF and TXT documents, identifies named entities, and discovers contextual relationships between them.
 
-- Multi-file PDF and TXT upload
-- Text extraction with PyMuPDF
-- Named Entity Recognition (NER) with spaCy
-- Entity normalization and frequency aggregation
-- Weighted co-occurrence relationship discovery
-- Interactive graph visualization with Plotly and NetworkX
-- Entity explorer with source-document context
-- Cross-document search and document-level insights
-- CSV exports for entities and relationships
-- JSON export of the complete analysis
-- Included sample workspace for an immediate demonstration
+It transforms unstructured text into an interactive knowledge network, helping users explore entities, understand their connections, and uncover information distributed across multiple documents.
 
-## Technology stack
+---
 
-Python, Streamlit, spaCy, NetworkX, Plotly, Pandas, PyMuPDF.
+## 🚀 Project Overview
 
-## Requirements
+When working with multiple documents, finding connections between people, organizations, locations, and other important entities can be time-consuming.
 
-- Python 3.10–3.13 (use a Python version supported by the installed spaCy release)
-- Internet access for the initial spaCy model download
-- VS Code (recommended)
+LinkSphere addresses this problem through Natural Language Processing (NLP) and graph-based analysis.
 
-## Setup on Windows
+Users can upload multiple documents or explore the built-in demo workspace. The system extracts named entities, analyzes their occurrences, identifies co-occurrence relationships, and presents the results through an interactive dashboard.
 
-Open the project folder in VS Code. In the integrated terminal:
+## ✨ Key Features
 
-```powershell
-py -m venv venv
-venv\Scripts\activate
-python -m pip install --upgrade pip
-pip install -r requirements.txt
-python -m spacy download en_core_web_sm
+### 1. Multi-Document Processing
+- Upload multiple PDF and TXT documents.
+- Extract and process document text.
+- Analyze information across multiple documents.
+- Explore a built-in sample dataset.
+
+### 2. AI-Powered Entity Extraction
+- Extract named entities using spaCy NLP.
+- Identify people, organizations, locations, dates, and other supported entity types.
+- Calculate entity frequency.
+- Track the documents in which entities appear.
+
+### 3. Interactive Knowledge Graph
+- Visualize relationships between extracted entities.
+- Discover connections based on entity co-occurrence.
+- Explore graph nodes and connections interactively.
+- Filter the graph based on analysis settings.
+
+### 4. Entity Explorer
+- Browse extracted entities.
+- Examine entity frequency and document distribution.
+- Explore the context in which entities appear.
+- Investigate connections between entities.
+
+### 5. Document Insights
+- Analyze entity distribution across documents.
+- Compare document-level entity occurrences.
+- Search for information across the document collection.
+- Explore cross-document insights.
+
+### 6. Data Export
+- Export extracted entity information as CSV.
+- Export analysis results as JSON.
+
+---
+
+## 🧠 How It Works
+
+LinkSphere follows a document-to-knowledge discovery pipeline.
+
+```text
+       PDF / TXT Documents
+                |
+                v
+       Document Processing
+                |
+                v
+        Text Extraction
+                |
+                v
+       NLP Entity Extraction
+                |
+                v
+       Entity Identification
+                |
+                v
+     Co-occurrence Analysis
+                |
+                v
+       Knowledge Graph
+                |
+                v
+       Interactive Dashboard
+                |
+                v
+       Insights & Data Export
 ```
 
-Run the application:
+### Core Methodology
 
-```powershell
-python -m streamlit run app.py
-```
+**1. Document Processing**
 
-Open the local URL printed in the terminal (normally http://localhost:8501).
+Uploaded documents are processed to extract their textual content.
 
-## Quick demo
+**2. Named Entity Recognition (NER)**
 
-1. Open LinkSphere in your browser.
-2. Expand **Add documents to your workspace**.
-3. Select **Load demo workspace**.
-4. Explore Overview, Knowledge Graph, Entity Explorer, and Document Insights.
+spaCy identifies named entities such as people, organizations, locations, and dates.
 
-## Run tests
+**3. Entity Analysis**
 
-```powershell
-python -m pytest -q
-```
+Extracted entities are normalized and analyzed to calculate their frequencies and document occurrences.
 
-## How relationship discovery works
+**4. Relationship Discovery**
 
-The application uses a co-occurrence approach. When two recognized entities appear in the same text segment (paragraph), LinkSphere records one shared-segment observation for that pair. Repeated observations increase the edge weight. This is a lightweight and explainable baseline for discovering contextual associations.
+The system identifies pairs of entities appearing within the same paragraph. These co-occurrences are used to construct weighted relationships.
 
-**Important:** Co-occurrence does not prove that two entities have a direct, factual, causal, or organizational relationship. The graph should be interpreted as a discovery aid, and important findings should be verified against the original document context.
+**5. Knowledge Graph Generation**
 
-## Limitations
+NetworkX represents entities as graph nodes and their co-occurrences as weighted edges.
 
-- The bundled spaCy model is intended for English-language text.
-- Text-based PDFs are supported. Scanned/image-only PDFs do not contain extractable text and need an OCR extension.
-- NER quality depends on document quality and the pretrained model.
-- Entity aliases (for example, abbreviations and full legal names) are not automatically resolved in this version.
-- The application runs locally and does not upload documents to a hosted service.
+**6. Interactive Visualization**
 
-## Project structure
+Plotly visualizes the resulting knowledge network, allowing users to explore connections and document insights.
+
+---
+
+## 🛠️ Technology Stack
+
+| Technology | Purpose |
+|---|---|
+| Python | Core programming language |
+| Streamlit | Interactive web application |
+| spaCy | Natural Language Processing and NER |
+| NetworkX | Knowledge graph construction and analysis |
+| Plotly | Interactive graph visualization |
+| Pandas | Data processing and analysis |
+| PyMuPDF | PDF text extraction |
+| Pytest | Testing |
+
+---
+
+## 📁 Project Structure
 
 ```text
 LinkSphere/
+│
 ├── app.py
-├── requirements.txt
-├── README.md
+│
 ├── modules/
 │   ├── __init__.py
 │   ├── document_processor.py
 │   ├── entity_extractor.py
 │   ├── relationship_builder.py
 │   └── graph_analyzer.py
+│
 ├── data/
 │   └── sample_documents/
-└── tests/
-    ├── test_extraction.py
-    └── test_relationships.py
+│       ├── 01_research.txt
+│       ├── 02_partnerships.txt
+│       └── 03_news.txt
+│
+├── tests/
+│   ├── test_extraction.py
+│   └── test_relationships.py
+│
+├── requirements.txt
+├── README.md
+├── run_windows.bat
+└── .gitignore
 ```
 
-## Future improvements
+---
 
-- OCR support for scanned PDFs
-- Sentence-level relation extraction
-- Entity alias resolution and coreference resolution
-- Persistent workspaces and database storage
-- Knowledge graph export to GraphML
-- User-defined entity and relationship types
+## ⚙️ Installation and Setup
 
-## Author
+### Prerequisites
 
-Built as an educational AI/NLP and graph analytics project.
+- Python 3.10 or later (use a version compatible with the installed dependencies).
+- pip package manager.
+- Git.
+
+### Step 1: Clone the Repository
+
+```bash
+git clone https://github.com/Vero1410/LinkSphere.git
+```
+
+### Step 2: Navigate to the Project Directory
+
+```bash
+cd LinkSphere
+```
+
+### Step 3: Create a Virtual Environment
+
+```bash
+python -m venv venv
+```
+
+### Step 4: Activate the Virtual Environment
+
+**Windows PowerShell:**
+
+```powershell
+venv\Scripts\activate
+```
+
+### Step 5: Install Dependencies
+
+```bash
+python -m pip install --upgrade pip
+pip install -r requirements.txt
+```
+
+### Step 6: Download the spaCy Language Model
+
+```bash
+python -m spacy download en_core_web_sm
+```
+
+### Step 7: Run the Application
+
+```bash
+python -m streamlit run app.py
+```
+
+Open the local URL displayed in your terminal, usually:
+
+```text
+http://localhost:8501
+```
+
+---
+
+## 🧪 Running Tests
+
+Run the project's test suite using:
+
+```bash
+python -m pytest
+```
+
+---
+
+## 📊 Applications
+
+LinkSphere can be useful for:
+
+- Research paper analysis.
+- Academic document exploration.
+- News and article analysis.
+- Organizational information discovery.
+- Connecting information across multiple reports.
+- Exploring relationships within collections of text documents.
+
+---
+
+## ⚠️ Limitations
+
+- The current entity extraction pipeline uses spaCy's English small language model.
+- Scanned PDFs containing images may require OCR before text extraction.
+- Relationships are inferred from entity co-occurrence within the same paragraph.
+- Co-occurrence indicates contextual association, not a verified real-world relationship.
+- Extraction accuracy depends on document quality, language, and NLP model performance.
+
+---
+
+## 🔮 Future Enhancements
+
+- Integrate transformer-based NLP models.
+- Add OCR support for scanned documents.
+- Implement semantic similarity-based relationship discovery.
+- Introduce advanced knowledge graph filtering.
+- Support additional document formats.
+- Add entity disambiguation and relationship classification.
+
+---
+
+## 👩‍💻 Developer
+
+**Veronika S.**
+
+GitHub: [@Vero1410](https://github.com/Vero1410)
+
+---
+
+## 📄 License
+
+This project is available for educational and portfolio purposes. A formal open-source license can be added when the repository's distribution terms are decided.
+
+---
+
